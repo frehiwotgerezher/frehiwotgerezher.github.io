@@ -145,6 +145,71 @@
       box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
     }
 
+    /* Full-screen profile photo viewer */
+    .intro-photo {
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .intro-photo:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 12px rgba(30, 144, 255, 0.45);
+    }
+
+    .photo-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem 1.5rem;
+      background: rgba(0, 0, 0, 0.78);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-sizing: border-box;
+      cursor: zoom-out;
+    }
+
+    .photo-viewer.open {
+      display: flex;
+    }
+
+    .photo-viewer img {
+      display: block;
+      max-width:  min(90vw, 1000px);
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+
+    .photo-viewer-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-viewer-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    body.photo-viewer-open {
+      overflow: hidden;
+    }
+
     /* Responsive for smaller screens */
     @media (max-width: 900px) {
       html, body {
@@ -179,7 +244,16 @@
 
   <div class="content-container">
     <section id="about">
-      <img src="my-photo.jpg" alt="Professional photo of Frehiwot Gerezher" class="intro-photo" />
+      <img
+        src="my-photo.jpg"
+        alt="Professional photo of Frehiwot Gerezher"
+        class="intro-photo"
+        role="button"
+        tabindex="0"
+        aria-label="View profile photo in full screen"
+        onclick="openPhotoViewer()"
+        onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPhotoViewer(); }"
+      />
       <h1>Frehiwot Gerezher</h1>
       <p><strong>Profession:</strong> ATE Test Engineer</p>
       <p><strong>Email:</strong> <a href="mailto:berhe.frehiwot26@gmail.com">berhe.frehiwot26@gmail.com</a></p>
@@ -342,6 +416,28 @@
     </section>
   </div>
 
+  <!-- Full-screen profile photo viewer -->
+  <div
+    id="photoViewer"
+    class="photo-viewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Profile photo viewer"
+    onclick="closePhotoViewer()"
+  >
+    <button
+      type="button"
+      class="photo-viewer-close"
+      aria-label="Close photo viewer"
+      onclick="closePhotoViewer()"
+    >&times;</button>
+    <img
+      src="my-photo.jpg"
+      alt="Professional photo of Frehiwot Gerezher"
+      onclick="event.stopPropagation()"
+    />
+  </div>
+
   <footer>
     &copy; 2025 Frehiwot Gerezher. All rights reserved.
   </footer>
@@ -359,6 +455,27 @@
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
+
+    function openPhotoViewer() {
+      const viewer = document.getElementById('photoViewer');
+      viewer.classList.add('open');
+      document.body.classList.add('photo-viewer-open');
+      viewer.querySelector('.photo-viewer-close').focus();
+    }
+
+    function closePhotoViewer() {
+      const viewer = document.getElementById('photoViewer');
+      viewer.classList.remove('open');
+      document.body.classList.remove('photo-viewer-open');
+      document.querySelector('.intro-photo').focus();
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const viewer = document.getElementById('photoViewer');
+      if (event.key === 'Escape' && viewer.classList.contains('open')) {
+        closePhotoViewer();
+      }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
       scrollToSection('about');
