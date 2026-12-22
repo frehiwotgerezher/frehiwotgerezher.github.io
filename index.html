@@ -1,485 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Frehiwot Gerezher - Field Application Engineer</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: Arial, sans-serif;
-      scroll-behavior: smooth;
-      background: url('Background-Photo.jpg') no-repeat right center fixed;
-      background-size: 40% 100%;
-      position: relative;
-      overflow-x: hidden;
-      color: #222;
-    }
-    /* Dark overlay on left background */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 60%;
-      width: 40vw;
-      height: 100vh;
-      background: rgba(0,0,0,0.5);
-      pointer-events: none;
-      z-index: 0;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frehiwot Gerezher - Field Application Engineer</title>
+<meta name="claude:search" content="A personal CV website for a Field Application Engineer. A sticky top menu jumps to About Me, Professional Experience, Education, Skills, Projects and References. Content sits in white cards on the left beside a dark animated binary-code background panel. Also known as a resume or portfolio page.">
+<style>
+  :root { --blue:#1e90ff; --navy:#1f3a5f; --text:#222; --muted:#555; --line:#dbe3ec; --nav:56px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:15px/1.5 Arial, Helvetica, sans-serif; color:var(--text); background:#fff; }
+  a { color:var(--blue); }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-    nav.top-nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 1rem 2rem;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    }
+  /* top menu */
+  nav { position:sticky; top:0; z-index:10; height:var(--nav); display:flex; justify-content:center; align-items:center; gap:2.2rem;
+        background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.12); padding:0 1rem; overflow-x:auto; white-space:nowrap; }
+  nav a { color:var(--blue); font-weight:bold; text-decoration:none; padding:.4rem 0; border-bottom:2px solid transparent; }
+  nav a:hover, nav a.active { border-bottom-color:var(--blue); }
 
-    nav.top-nav button {
-      background: none;
-      border: none;
-      font-size: 1rem;
-      font-weight: bold;
-      color: #1e90ff;
-      cursor: pointer;
-      margin: 0 1rem;
-    }
+  /* binary background panel */
+  #bg { position:fixed; top:var(--nav); right:0; bottom:0; width:44%; background:#020b14 url('Background-Photo.jpg') center center / cover no-repeat; z-index:0; }
+  #bg canvas { width:100%; height:100%; display:block; }
 
-    nav.top-nav button:hover {
-      color: #006fce;
-    }
+  main { position:relative; z-index:1; width:56%; padding:1.5rem 2rem 4rem 3.5rem; }
+  section { display:none; }
+  section.active { display:block; }
+  .card { background:#fff; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.14); padding:1.5rem 2rem; margin:0 0 1.5rem; }
+  h1 { margin:0 0 1rem; font-size:1.8rem; color:var(--navy); }
+  h2 { margin:0 0 1rem; padding-bottom:.35rem; font-size:1.05rem; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); border-bottom:2px solid var(--navy); }
+  h3 { margin:0; font-size:1rem; color:var(--navy); }
+  h4 { margin:1rem 0 .3rem; font-size:.95rem; color:var(--navy); }
+  .sub { margin:.1rem 0 .1rem; color:var(--muted); font-style:italic; font-size:.9rem; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+  .row.gap { margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--line); }
+  .date { color:var(--blue); font-weight:bold; font-size:.9rem; white-space:nowrap; }
+  .title { margin:-.6rem 0 1rem; font-size:1.05rem; color:var(--blue); }
+  p { margin:.4rem 0; }
+  ul { margin:.3rem 0 .2rem; padding-left:1.2rem; }
+  li { margin:.2rem 0; }
 
-    /* Container to hold sections on right */
-    .content-container {
-      position: relative;
-      top: auto;
-      right: auto;
-      width: 35vw;
-      max-width: 450px;
-      margin-left: 12vw;
-      margin-top: 100px; /* push content below nav */
-      margin-bottom: 60px; /* space for fixed footer */
-      z-index: 5;
-    }
+  .about { display:flex; gap:1.5rem; align-items:flex-start; justify-content:space-between; }
+  .avatar { flex:none; width:120px; height:120px; padding:0; border:0; border-radius:50%; overflow:hidden; cursor:zoom-in;
+            background:#bfe0ff; box-shadow:0 3px 10px rgba(0,0,0,.25); transition:transform .2s, box-shadow .2s; }
+  .avatar:hover, .avatar:focus-visible { transform:scale(1.05); box-shadow:0 6px 16px rgba(0,0,0,.35); outline:none; }
+  .avatar img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; }
+  #lightbox { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.75); cursor:zoom-out; padding:1rem; }
+  #lightbox.open { display:flex; }
+  #lightbox img { max-width:min(500px,92vw); max-height:88vh; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,.6); }
 
-    section {
-      background: white;
-      border-radius: 8px;
-      padding: 2rem 2.5rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-      display: none;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-      opacity: 0;
-      transform: translateY(20px);
-    }
+  table { border-collapse:collapse; width:100%; font-size:.85rem; margin:.3rem 0; }
+  th, td { border:1px solid var(--line); padding:.35rem .4rem; text-align:center; }
+  th { background:#eaf4ff; }
+  td:first-child { text-align:left; font-weight:bold; }
+  .note { font-size:.75rem; color:var(--muted); }
 
-    section.active {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    section h1, section h2 {
-      margin-top: 0;
-      color: #1e90ff;
-    }
-
-    .intro-photo {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      float: right;
-      margin-left: 20px;
-      margin-bottom: 1rem;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
-    }
-
-    ul {
-      list-style: none;
-      padding-left: 1rem;
-      color: #333;
-    }
-
-    ul > li {
-      position: relative;
-      padding-left: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    ul > li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: black;
-      font-size: 1.2rem;
-    }
-
-    ul li ul li::before {
-      content: "\27A4";
-      color: #1e90ff;
-      margin-right: 0.5rem;
-      position: static;
-      font-size: 1rem;
-    }
-
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.95);
-      text-align: center;
-      font-size: 0.9em;
-      color: #555;
-      padding: 0.5rem;
-      z-index: 10;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-    }
-
-    /* Full-screen profile photo viewer */
-    .intro-photo {
-      cursor: zoom-in;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .intro-photo:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 12px rgba(30, 144, 255, 0.45);
-    }
-
-    .photo-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 1.5rem 1.5rem;
-      background: rgba(0, 0, 0, 0.78);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      box-sizing: border-box;
-      cursor: zoom-out;
-    }
-
-    .photo-viewer.open {
-      display: flex;
-    }
-
-    .photo-viewer img {
-      display: block;
-      max-width:  min(90vw, 1000px);
-      max-height: 85vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.5);
-      cursor: default;
-    }
-
-    .photo-viewer-close {
-      position: absolute;
-      top: 1rem;
-      right: 1.5rem;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      color: white;
-      font-size: 2rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .photo-viewer-close:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    body.photo-viewer-open {
-      overflow: hidden;
-    }
-
-    /* Responsive for smaller screens */
-    @media (max-width: 900px) {
-      html, body {
-        background-size: cover;
-      }
-      body::before {
-        display: none;
-      }
-      .content-container {
-        position: static;
-        width: auto;
-        max-width: 100%;
-        transform: none;
-        margin: 7rem 1rem 4rem; /* leave space for footer */
-      }
-      section {
-        box-shadow: none;
-        border-radius: 0;
-      }
-    }
-  </style>
+  @media (max-width:850px) {
+    #bg { display:none; }
+    main { width:100%; padding:1rem; }
+    nav { justify-content:flex-start; gap:1.4rem; }
+    .about { flex-direction:column-reverse; align-items:flex-start; }
+    .card { padding:1.2rem; }
+  }
+</style>
 </head>
 <body>
-  <nav class="top-nav">
-    <button onclick="scrollToSection('about')">About Me</button>
-    <button onclick="scrollToSection('profession')">Professional Experience</button>
-    <button onclick="scrollToSection('education')">Education</button>
-    <button onclick="scrollToSection('skills')">Skills</button>
-    <button onclick="scrollToSection('projects')">Projects</button>
-    <button onclick="scrollToSection('references')">References</button>
-  </nav>
 
-  <div class="content-container">
-    <section id="about">
-      <img
-        src="my-photo.jpg"
-        alt="Professional photo of Frehiwot Gerezher"
-        class="intro-photo"
-        role="button"
-        tabindex="0"
-        aria-label="View profile photo in full screen"
-        onclick="openPhotoViewer()"
-        onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPhotoViewer(); }"
-      />
+<nav id="menu">
+  <a href="#about">About Me</a>
+  <a href="#experience">Professional Experience</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#references">References</a>
+</nav>
+
+<div id="bg" aria-hidden="true"><canvas id="rain"></canvas></div>
+
+<div id="lightbox" role="dialog" aria-label="Photo" aria-hidden="true"><img alt="Photo of Frehiwot Gerezher (enlarged)"></div>
+
+<main>
+
+<section id="about" class="card">
+  <div class="about">
+    <div>
       <h1>Frehiwot Gerezher</h1>
-      <p><strong>Profession:</strong> Field Application Engineer (Teradyne)</p>
+      <p class="title">Field Application Engineer (ATE)</p>
+      <p><strong>Location:</strong> Iasi, Romania</p>
       <p><strong>Email:</strong> <a href="mailto:berhe.frehiwot26@gmail.com">berhe.frehiwot26@gmail.com</a></p>
-      <p><strong>Phone:</strong> +40 723 605 080</p>
-      <p>
-        Well-skilled and adaptable professional with BSC degree in Electrical and 
-        Computer Engineering. With a diverse background encompassing roles in both academia and industry, I have cultivated a 
-        unique blend of theoretical knowledge and practical expertise. From technical 
-        positions in a telecom company to serving as an assistant lecturer at a university 
-        and as a Test Engineer (ATE) at Silicon-Service/Teradyne, I have honed my 
-        abilities to effectively bridge the gap between theory and application. With a strong 
-        foundation in Electrical and communication engineering, I am eager to contribute more on 
-        various technical environments and involve myself in driving innovative solutions to complex projects. 
-      </p>
-    </section>
+      <p><strong>Phone:</strong> <a href="tel:+40723605080">+40 723 605 080</a></p>
+      <p style="margin-top:1rem">Adaptable professional with a BSc in Electrical and Computer Engineering (Communication Engineering). Experience spans academia and industry: telecom technician roles, assistant lecturer at a university and Field Application Engineer (ATE) at Silicon-Service/Teradyne. Able to bridge the gap between theory and practice and keen to contribute to varied technical environments and drive innovative solutions to complex projects.</p>
+    </div>
+    <button type="button" class="avatar" id="avatar" aria-label="Enlarge photo"><img src="my-photo.jpg" alt="Photo of Frehiwot Gerezher"></button>
+  </div>
+</section>
 
-    <section id="profession">
-      <h2>Professional Experience</h2>
-      <ul>
-        <li><strong>Field Application Engineer</strong> at Teradyne (2026 - Present)
-          <ul>
-            <li>Providing test solutions, developing and debugging test programs (in WS and FT)</li>
-            <li>Offering production support for customer products</li>
-            <li>Conducting Test Time Reduction (TTR), yield improvement and data analyzation for both Standard and RtR wafers</li>
-            <li>Performing test correlation, GR&amp;R, yield improvement, and supporting production process</li>
-            <li>Conducting trainings, test solutions and test program release and troubleshooting to customer</li>
-            <li>Collaborating with design and production engineering teams (DENG and PENG) for product and test program improvements</li>
-			<li>Maintain strong relationships with customer, conduct technical knowledge-transfer sessions, documentation and presentations</li>
-          </ul>
-        </li>
-		
-		<li><strong>Field Application Engineer</strong> at Silicon Service / Teradyne (2022 - 2026)
-          <ul>
-            <li>Providing test solutions, developing and debugging test programs (in WS and FT)</li>
-            <li>Offering production support for customer products</li>
-            <li>Conducting Test Time Reduction (TTR), yield improvement and data analyzation for both Standard and RtR wafers</li>
-            <li>Performing test correlation, GR&amp;R, yield improvement, and supporting production process</li>
-            <li>Conducting trainings, test solutions and test program release and troubleshooting to customer</li>
-            <li>Collaborating with design and production engineering teams (DENG and PENG) for product and test program improvements</li>
-			<li>Maintain strong relationships with customer, conduct technical knowledge-transfer sessions, documentation and presentations</li>
-          </ul>
-        </li>
-        <li><strong>Software Engineer</strong> at Ethio-Telecom (2017 - 2022)
-          <ul>
-            <li>Configuring and programming Exchange Router, CRT Router, MSAG, MSAN and Customer Premises Equipment</li>
-            <li>Remote technical support for on-site technicians</li>
-            <li>In-house trainer for technical team</li>
-          </ul>
-        </li>
-        <li><strong>Assistant Lecturer</strong> at Aksum University (2016 - 2017)
-          <ul>
-            <li>Delivered lectures in Communication Systems and Programming related courses</li>
-            <li>Guiding lab sessions and mentoring student projects</li>
-          </ul>
-        </li>
-        <li><strong>Computer maintenance and Tender Officer</strong> at  ALTA COMPUTEC PLC (2016)
-          <ul>
-            <li>Maintain Hardware and Software failures of Computers and accessories</li>
-            <li>Prepare technical specifications of tender document</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
+<section id="experience">
+  <div class="card">
+    <h2>Professional Experience</h2>
 
-    <section id="education">
-      <h2>Education and Training</h2>
-      <ul>
-        <li><strong>UltraFlex / UltraFlexPlus training (SEG NHP)</strong> by Teradyne
-          <ul>
-            <li>Diploma in VBA/VBT (2022)</li>
-          </ul>
-        </li>
-        <li><strong>M.Sc. in Electronics and Computer Engineering</strong> by Addis Ababa University (2018 - 2020)
-          <ul>
-            <li>Certificate</li>
-          </ul>
-        </li>
-		<li><strong>B.Sc. in Electrical and Computer Engineering</strong> by Mekelle University (2011 - 2016)
-          <ul>
-            <li>Diploma with CGPA: 3.73/4.0</li>
-          </ul>
-        </li>
-		<li><strong>Ethiopian Pre-University/Preparatory School (Grade 11-12)</strong> at Hagere-Selam Preparatory School
-          <ul>
-			<li>Studied Natural Sciences and passed Ethiopian Higher Education Entrance Examination (EHEEE) </li>
-          </ul>
-        </li>
-		<li><strong>High-School (Grade 9-10)</strong> at Hagere-Selam Secondary School
-          <ul>
-            <li>Studied General Sciences (both Natural and Social Sciences)</li>
-          </ul>
-        </li>
-		<li><strong>Elementary School of all basic courses (Grade 1- 8)</strong> at Melfa Full Elementary School
-          <ul>
-            <li>Studied Basic and Intermediate courses.</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <section id="skills">
-      <h2>Professional Skills</h2>
-      <ul>
-        <li><strong>Programming Skills</strong>
-          <ul>
-            <li>VBA, C, C++, C#, Java, Git, Jira</li>
-          </ul>
-        </li>
-        <li><strong>Electronics and circuit related skills</strong>
-          <ul>
-            <li>Deep understanding of analogue, digital and mixed-signal</li>
-            <li>Expertise in Semiconductor Testing on ATE</li>
-          </ul>
-        </li>
-        <li><strong>Other Skills</strong>
-          <ul>
-            <li>Effective use of AI tools to support daily tasks and improve work efficiency while maintaining company IP confidentiality</li>
-			<li>Excellent management skills</li>
-            <li>Able to work in flexible time scales, and under high load</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Projects and Technical Experience</h2>
-      <ul>
-        <li><strong>Professional Projects</strong>
-          <ul>
-            <li>Software development and telecommunication related projects</li>
-            <li>Semiconductor testing (ATE) based projects</li>
-          </ul>
-        </li>
-        <li><strong>Academic Projects</strong>
-          <ul>
-            <li>Study of multiple antenna systems in compact MIMO terminals</li>
-            <li>VPN design for Mekelle University using CCNA</li>
-            <li>M-QAM simulation (MATLAB)</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <section id="references">
-      <h2>References</h2>
-      <ul>
-        <li><strong>Gebrehiwet Gebrekrstos Lema (Ass. Professor)</strong>
-          <ul>
-            <li>Email: gebrehiwet.gebrekrstos@mu.edu.et / gebrehiwet.lema@uni.lu</li>
-            <li>Phone: +251-910-863-777</li>
-          </ul>
-        </li>
-        <li><strong>Gebrehiwot Tesfay Zeweldi (PhD, McGill)</strong>
-          <ul>
-            <li>Email: gebrehiwot.zeweldi@mail.mcgill.ca</li>
-            <li>Phone: +1 438 925 4987</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
+    <div class="row"><h3>Field Application Engineer (ATE)</h3><span class="date">December 2026 – Present</span></div>
+  <p class="sub">Teradyne (<a href="https://www.teradyne.com/">www.teradyne.com</a>), Iasi, Romania</p>
+    <ul>
+      <li>Providing test solutions, developing and debugging test programs (wafer setup and final test) and offering production support for customer products on ATE (UltraFLEX / UltraFLEXplus).</li>
+      <li>Conducting Test Time Reduction (TTR) and data analysis for wafer setup (standard and RtR) and final test (FT).</li>
+      <li>Performing test correlation, GR&amp;R and yield improvement; supporting production during characterization and production.</li>
+      <li>Conducting customer trainings, test solution and test program releases, and troubleshooting.</li>
+      <li>Collaborating with design and production engineering teams (DENG and PENG) on product and test program improvements.</li>
+      <li>Maintaining strong relationships with customers; conducting technical knowledge-transfer sessions, documentation and presentations.</li>
+    </ul>
   </div>
 
-  <!-- Full-screen profile photo viewer -->
-  <div
-    id="photoViewer"
-    class="photo-viewer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Profile photo viewer"
-    onclick="closePhotoViewer()"
-  >
-    <button
-      type="button"
-      class="photo-viewer-close"
-      aria-label="Close photo viewer"
-      onclick="closePhotoViewer()"
-    >&times;</button>
-    <img
-      src="my-photo.jpg"
-      alt="Professional photo of Frehiwot Gerezher"
-      onclick="event.stopPropagation()"
-    />
+  <div class="card">
+    <div class="row"><h3>Field Application Engineer (ATE)</h3><span class="date">March 2022 – December 2026</span></div>
+  <p class="sub">Silicon-Service (<a href="https://silicon-service.com/">www.silicon-service.com</a>), Iasi, Romania</p>
+    <ul>
+      <li>Providing test solutions, developing and debugging test programs (wafer setup and final test) and offering production support for customer products on ATE (UltraFLEX / UltraFLEXplus).</li>
+      <li>Conducting Test Time Reduction (TTR) and data analysis for wafer setup (standard and RtR) and final test (FT).</li>
+      <li>Delivering technical support to application and sales teams during NPI (new product introduction) and production.</li>
+      <li>Performing test correlation, GR&amp;R and yield improvement; supporting production during characterization and production.</li>
+      <li>Conducting customer trainings, test solution and test program releases, and troubleshooting.</li>
+      <li>Collaborating with design and production engineering teams (DENG and PENG) on product and test program improvements.</li>
+    </ul>
   </div>
 
-  <footer>
-    &copy; 2025 Frehiwot Gerezher. All rights reserved.
-  </footer>
+  <div class="card">
+    <div class="row"><h3>Internet and Data IP Specialist</h3><span class="date">September 2020 – February 2022</span></div>
+  <p class="sub">Ethio telecom (<a href="https://www.ethiotelecom.et">www.ethiotelecom.et</a>), Addis Ababa, Ethiopia</p>
+    <ul>
+      <li>Configuring and programming Exchange Router, CRT Router, MSAG, MSAN and Customer Premises Equipment.</li>
+      <li>Providing remote technical support to on-site technicians.</li>
+      <li>In-house trainer for the technical team.</li>
+    </ul>
+  </div>
 
-  <script>
-    function scrollToSection(id) {
-      const sections = document.querySelectorAll('section');
-      sections.forEach(sec => sec.classList.remove('active'));
+  <div class="card">
+    <div class="row"><h3>Fiber Optics Network Technician</h3><span class="date">March 2017 – September 2020</span></div>
+  <p class="sub">Ethio telecom (<a href="https://www.ethiotelecom.et">www.ethiotelecom.et</a>), Addis Ababa, Ethiopia</p>
+    <ul>
+      <li>Installing and maintaining optical fiber communication.</li>
+      <li>Configuring customer premises equipment (CPE) for data and internet services.</li>
+      <li>Detecting and repairing data and internet service failures and performing maintenance.</li>
+      <li>Acting as a link between customers and the company to improve service quality and customer satisfaction.</li>
+    </ul>
+  </div>
 
-      const selected = document.getElementById(id);
-      if (selected) {
-        selected.classList.add('active');
-        const yOffset = -70;
-        const y = selected.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }
+  <div class="card">
+    <div class="row"><h3>Assistant Lecturer</h3><span class="date">October 2016 – October 2017</span></div>
+  <p class="sub">Axum University, Department of Electrical and Computer Engineering (<a href="http://www.aku.edu.et">www.aku.edu.et</a>), Axum, Tigray, Ethiopia</p>
+    <ul>
+      <li>Lectured C++ programming, Communication Systems, Electrical Laboratory II, and Electrical Measurement &amp; Instrumentation.</li>
+      <li>Helped prepare the laboratory manuals for C++ programming and Electrical Laboratory II.</li>
+    </ul>
+  </div>
 
-    function openPhotoViewer() {
-      const viewer = document.getElementById('photoViewer');
-      viewer.classList.add('open');
-      document.body.classList.add('photo-viewer-open');
-      viewer.querySelector('.photo-viewer-close').focus();
-    }
+  <div class="card">
+    <div class="row"><h3>Computer Maintenance and Tender Officer</h3><span class="date">July 2016 – October 2016</span></div>
+  <p class="sub">ALTA COMPUTEC PLC (<a href="http://www.altacomputec.com">www.altacomputec.com</a>), Addis Ababa, Ethiopia</p>
+    <ul>
+      <li>Repaired hardware and software failures of computers and accessories.</li>
+      <li>Prepared technical specifications for tender documents.</li>
+    </ul>
+  </div>
+</section>
 
-    function closePhotoViewer() {
-      const viewer = document.getElementById('photoViewer');
-      viewer.classList.remove('open');
-      document.body.classList.remove('photo-viewer-open');
-      document.querySelector('.intro-photo').focus();
-    }
+<section id="education" class="card">
+  <h2>Education</h2>
 
-    document.addEventListener('keydown', (event) => {
-      const viewer = document.getElementById('photoViewer');
-      if (event.key === 'Escape' && viewer.classList.contains('open')) {
-        closePhotoViewer();
-      }
+  <div class="row"><h3>Diploma in Visual Basic Application (VBA) / Visual Basic Testing (VBT)</h3><span class="date">May 2022 – July 2022</span></div>
+  <p class="sub">Teradyne – customized programming on UltraFLEX / UltraFLEXplus (SEG NHP)</p>
+
+  <div class="row gap"><h3>MSc in Electronics and Computer Engineering</h3><span class="date">September 2018 – July 2020</span></div>
+  <p class="sub">Addis Ababa University (<a href="http://www.aau.edu.et">www.aau.edu.et</a>), Addis Ababa, Ethiopia</p>
+
+  <div class="row gap"><h3>BSc in Electrical and Computer Engineering (Major: Communication Engineering)</h3><span class="date">September 2011 – July 2016</span></div>
+  <p class="sub">Mekelle University (<a href="http://www.mu.edu.et">www.mu.edu.et</a>), Tigray, Ethiopia</p>
+
+  <div class="row gap"><h3>Ethiopian Pre-University / Preparatory School (Grades 11–12)</h3><span class="date">September 2009 – June 2011</span></div>
+  <p class="sub">Hagere-Selam Preparatory School, Hagere-Selam, Tigray, Ethiopia</p>
+  <ul><li>Natural Sciences; passed the Ethiopian Higher Education Entrance Examination (EHEEE).</li></ul>
+
+  <div class="row gap"><h3>High School (Grades 9–10)</h3><span class="date">September 2008 – June 2009</span></div>
+  <p class="sub">Hagere-Selam Secondary School, Hagere-Selam, Tigray, Ethiopia</p>
+
+  <div class="row gap"><h3>Elementary School (Grades 1–8)</h3><span class="date">September 2001 – June 2008</span></div>
+  <p class="sub">Melfa Full Elementary School, Tigray, Ethiopia</p>
+</section>
+
+<section id="skills" class="card">
+  <h2>Skills</h2>
+
+  <h4>Job-related skills</h4>
+  <ul>
+    <li>Programming: VBA, C, C#, C++, Java; tools: Git, Jira.</li>
+    <li>MATLAB and CCNA.</li>
+    <li>Assembly languages: x8086, 8085 and 8051.</li>
+  </ul>
+
+  <h4>Organizational / managerial skills</h4>
+  <ul>
+    <li>Internal mentor for Teradyne NHP (new higher program) in Silicon-Service/Teradyne.</li>
+    <li>Team leader for various courses and job-related projects.</li>
+    <li>Class advisor at Axum University.</li>
+  </ul>
+
+  <h4>Communication skills</h4>
+  <ul><li>Good communication skills gained through presentations, lecturing in higher education, training and teamwork.</li></ul>
+
+  <h4>Languages</h4>
+  <p>Mother tongue: Tigrigna</p>
+  <table>
+    <thead>
+      <tr><th rowspan="2"></th><th colspan="2">Understanding</th><th colspan="2">Speaking</th><th rowspan="2">Writing</th></tr>
+      <tr><th>Listening</th><th>Reading</th><th>Spoken interaction</th><th>Spoken production</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Amharic</td><td>Fluent</td><td>Fluent</td><td>Fluent</td><td>Fluent</td><td>Fluent</td></tr>
+      <tr><td>English</td><td>B2</td><td>B2</td><td>B2</td><td>B2</td><td>B2</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Levels: A1/A2 basic user; B1/B2 independent user; C1/C2 proficient user (Common European Framework of Reference for Languages).</p>
+
+  <h4>Other skills</h4>
+  <ul><li>Network installation; maintenance of computers (VMs) and home electronic appliances; cooking traditional foods.</li></ul>
+</section>
+
+<section id="projects" class="card">
+  <h2>Projects</h2>
+  <h4 style="margin-top:0">Presentations</h4>
+  <ul><li>TUGx paper presentation in Munich, Germany (2026).</li></ul>
+  <h4>Academic projects</h4>
+  <ul>
+    <li>BSc final project: comparison study of multiple antenna systems in compact MIMO terminals (MATLAB simulation).</li>
+    <li>Seminar project: design of a VPN (Virtual Private Network) using Cisco Packet Tracer.</li>
+    <li>Semester project: comparison study of M-QAM in digital radio communication (MATLAB simulation).</li>
+  </ul>
+</section>
+
+<section id="references" class="card">
+  <h2>References</h2>
+  <p><strong>Gebrehiwet Gebrekrstos Lema</strong> (Assistant Professor) – instructor and final project advisor, Mekelle University, Tigray, Ethiopia</p>
+  <p>Email: <a href="mailto:gebrehiwet.gebrekrstos@mu.edu.et">gebrehiwet.gebrekrstos@mu.edu.et</a> / <a href="mailto:gebrehiwet.lema@uni.lu">gebrehiwet.lema@uni.lu</a> | Tel: +251 910 863 777</p>
+  <p style="margin-top:1rem"><strong>Gebrehiwot Tesfay Zeweldi</strong> (PhD candidate, McGill University) – former instructor, Mekelle University, Tigray, Ethiopia</p>
+  <p>Email: <a href="mailto:gebrehiwot.zeweldi@mail.mcgill.ca">gebrehiwot.zeweldi@mail.mcgill.ca</a> | Tel: +1 438 925 4987</p>
+</section>
+
+</main>
+
+<script>
+// Show only the section whose menu link was clicked
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#menu a'));
+  var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+  function show() {
+    var id = location.hash.slice(1);
+    if (ids.indexOf(id) < 0) id = ids[0];
+    ids.forEach(function (s, i) {
+      document.getElementById(s).classList.toggle('active', s === id);
+      links[i].classList.toggle('active', s === id);
     });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
 
-    document.addEventListener('DOMContentLoaded', () => {
-      scrollToSection('about');
-    });
-  </script>
+// Falling binary background
+(function () {
+  var c = document.getElementById('rain'), ctx = c.getContext('2d');
+  var size = 18, drops = [];
+  function resize() {
+    c.width = c.clientWidth; c.height = c.clientHeight;
+    var cols = Math.ceil(c.width / size);
+    drops = []; for (var i = 0; i < cols; i++) drops.push(Math.random() * -50);
+  }
+  function draw() {
+    ctx.fillStyle = 'rgba(2,11,20,0.12)';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(30,144,255,0.55)';
+    ctx.font = size + 'px monospace';
+    for (var i = 0; i < drops.length; i++) {
+      ctx.fillText(Math.random() < 0.5 ? '0' : '1', i * size, drops[i] * size);
+      if (drops[i] * size > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i] += 0.5;
+    }
+  }
+  resize(); window.addEventListener('resize', resize);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var k = 0; k < 120; k++) { drops = drops.map(function (d) { return d + 0.5; }); draw(); }
+  } else {
+    setInterval(draw, 60);
+  }
+})();
+
+// Click the profile photo to enlarge it; click anywhere or press Esc to close
+(function () {
+  var box = document.getElementById('lightbox'), big = box.querySelector('img'),
+      btn = document.getElementById('avatar');
+  function open() { big.src = btn.querySelector('img').src; box.classList.add('open'); box.setAttribute('aria-hidden','false'); }
+  function close() { box.classList.remove('open'); box.setAttribute('aria-hidden','true'); }
+  btn.addEventListener('click', open);
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
